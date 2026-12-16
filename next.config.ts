@@ -1,6 +1,23 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  // Expose only the country code on navigation entries. This keeps pages static
+  // and avoids a separate geolocation request for cookieless analytics.
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'header',
+            key: 'x-vercel-ip-country',
+            value: '(?<country>[A-Z]{2})',
+          },
+        ],
+        headers: [{ key: 'Server-Timing', value: 'country;desc=:country' }],
+      },
+    ];
+  },
   async redirects() {
     return [
       {

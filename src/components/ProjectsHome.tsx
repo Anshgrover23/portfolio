@@ -32,6 +32,7 @@ export function ProjectsHome() {
             <article className="flex h-full flex-col gap-6">
               <a
                 href={product.liveUrl}
+                data-project={product.slug}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group relative block aspect-[16/9] overflow-hidden rounded-lg border border-foreground/10 bg-muted"
@@ -110,6 +111,7 @@ export function ProjectsHome() {
                   </Link>
                   <a
                     href={product.liveUrl}
+                    data-project={product.slug}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex min-h-10 items-center gap-1 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
@@ -122,6 +124,7 @@ export function ProjectsHome() {
                   </a>
                   <a
                     href={product.githubUrl}
+                    data-project={product.slug}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex min-h-10 items-center gap-1 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"

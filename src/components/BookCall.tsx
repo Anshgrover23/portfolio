@@ -1,5 +1,6 @@
 'use client';
 
+import { capture } from '@/lib/analytics';
 import Cal, { getCalApi } from '@calcom/embed-react';
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Mail } from 'lucide-react';
@@ -12,9 +13,16 @@ export const BookCall = () => {
 
   useEffect(() => {
     let active = true;
+    let unsubscribe: (() => void) | undefined;
     (async () => {
       const cal = await getCalApi({ namespace: CAL_NAMESPACE });
       if (!active) return;
+      const booking = {
+        action: 'bookingSuccessfulV2' as const,
+        callback: () => capture('booking_completed'),
+      };
+      cal('on', booking);
+      unsubscribe = () => cal('off', booking);
       cal('ui', {
         theme: 'light',
         cssVarsPerTheme: {
@@ -29,6 +37,7 @@ export const BookCall = () => {
     });
     return () => {
       active = false;
+      unsubscribe?.();
     };
   }, []);
 

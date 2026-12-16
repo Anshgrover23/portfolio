@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import Providers from '@/provider/providers';
+import { PortfolioAnalytics } from '@/components/PortfolioAnalytics';
 import { PreloadAvatar } from '@/components/PreloadAvatar';
 import { SiteNav } from '@/components/SiteNav';
 import { JsonLd } from '@/components/JsonLd';
@@ -81,6 +82,7 @@ export default function RootLayout({
       <body
         className={`${fontVariables} paper-grain font-sans antialiased bg-background text-foreground`}
       >
+        <PortfolioAnalytics />
         <PreloadAvatar />
         <SiteNav />
         <Providers>{children}</Providers>
